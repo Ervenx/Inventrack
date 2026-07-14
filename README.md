@@ -1,5 +1,14 @@
 #  InvenTrack Pro
 
+
+<img width="1896" height="897" alt="Screenshot (719)" src="https://github.com/user-attachments/assets/0bf04d89-e0b1-4df4-b73b-e4e50c20da89" />
+
+<img width="959" height="446" alt="image" src="https://github.com/user-attachments/assets/be784182-600a-4b8a-9738-29b00efc91f7" />
+
+<img width="958" height="448" alt="image" src="https://github.com/user-attachments/assets/a9c42fb0-f692-44b4-9143-3e76fc80d6da" />
+
+
+
 **InvenTrack Pro** adalah aplikasi Sistem Manajemen Inventaris berbasis web yang dibangun menggunakan arsitektur **PHP MVC (Model-View-Controller)** murni. Aplikasi ini dirancang untuk memudahkan proses pendataan barang, manajemen stok, hingga pengajuan peminjaman dan pengambilan barang secara *real-time*.
 
 ##  Fitur Utama
