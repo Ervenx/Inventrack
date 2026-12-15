@@ -30,7 +30,7 @@
     </script>
     <style>
         .right-gradient-bg {
-            background-image: url('<?= BASEURL; ?>/public/assets/img/Group5.png');
+            background-image: url('<?= BASEURL; ?>/public/assets/img/login-bg.webp');
             background-size: cover;
             background-position: center;
         }
@@ -123,15 +123,15 @@
 
                 <div class="relative w-full px-2 mt-2">
                     <div class="absolute -left-8 top-1/2 w-24 lg:w-28 floating-effect z-20" style="--tw-rotate: 12deg;">
-                        <img src="<?= BASEURL; ?>/public/assets/img/storage-shelf-removebg-preview.png" alt="Shelf Decoration">
+                        <img src="<?= BASEURL; ?>/public/assets/img/storage-shelf.webp" alt="Shelf Decoration">
                     </div>
 
                     <div class="bg-white/30 backdrop-blur-sm p-1.5 rounded-[24px] border border-white/20 shadow-2xl w-full">
-                        <img src="<?= BASEURL; ?>/public/assets/img/dash.png" alt="Dashboard Screen Preview" class="rounded-[18px] w-full shadow-lg">
+                        <img src="<?= BASEURL; ?>/public/assets/img/dash.webp" alt="Dashboard Screen Preview" class="rounded-[18px] w-full shadow-lg">
                     </div>
 
                     <div class="absolute -right-6 top-1/4 w-24 lg:w-28 floating-effect z-20" style="--tw-rotate: -12deg; animation-delay: 1s;">
-                        <img src="<?= BASEURL; ?>/public/assets/img/barcode-scanner-removebg-preview.png" alt="Scanner Decoration">
+                        <img src="<?= BASEURL; ?>/public/assets/img/barcode-scanner.webp" alt="Scanner Decoration">
                     </div>
                 </div>
             </div>

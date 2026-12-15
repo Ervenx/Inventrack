@@ -27,14 +27,14 @@
         }
     </script>
     <style>
-        /* Menggunakan Gradient.jpg sebagai background utama hero */
+        /* Menggunakan gradient.webp sebagai background utama hero */
 
         html {
             scroll-behavior: smooth;
         }
 
         .hero-section {
-            background-image: url('<?= BASEURL; ?>/public/assets/img/Gradient.jpg');
+            background-image: url('<?= BASEURL; ?>/public/assets/img/gradient.webp');
             background-size: cover;
             background-position: center;
         }
@@ -88,15 +88,15 @@
             
             <div class="mt-20 relative max-w-5xl mx-auto">
                 <div class="absolute -left-12 md:-left-20 top-1/2 w-32 md:w-48 floating z-30 hidden lg:block" style="--tw-rotate: 12deg;">
-                    <img src="<?= BASEURL; ?>/public/assets/img/storage-shelf-removebg-preview.png" alt="Shelf Icon">
+                    <img src="<?= BASEURL; ?>/public/assets/img/storage-shelf.webp" alt="Shelf Icon">
                 </div>
 
                 <div class="relative z-10 bg-white/30 backdrop-blur-sm p-3 rounded-[40px] shadow-2xl border border-white/20">
-                    <img src="<?= BASEURL; ?>/public/assets/img/dash.png" alt="InvenTrack Dashboard" class="rounded-[30px] w-full shadow-lg border border-white/10">
+                    <img src="<?= BASEURL; ?>/public/assets/img/dash.webp" alt="InvenTrack Dashboard" class="rounded-[30px] w-full shadow-lg border border-white/10">
                 </div>
 
                 <div class="absolute -right-12 md:-right-20 top-1/4 w-32 md:w-48 floating z-30 hidden lg:block" style="--tw-rotate: -12deg; animation-delay: 1s;">
-                    <img src="<?= BASEURL; ?>/public/assets/img/barcode-scanner-removebg-preview.png" alt="Scanner Icon">
+                    <img src="<?= BASEURL; ?>/public/assets/img/barcode-scanner.webp" alt="Scanner Icon">
                 </div>
             </div>
         </div>
@@ -170,7 +170,7 @@
                     </p>
                 </div>
                 <div class="flex-1 mt-10 md:mt-0 md:absolute md:-right-10 lg:-right-20 transform group-hover:scale-105 transition-transform duration-500">
-                    <img src="<?= BASEURL; ?>/public/assets/img/mockup.png" alt="Laptop Mockup" class="w-full md:w-[500px] drop-shadow-2xl">
+                    <img src="<?= BASEURL; ?>/public/assets/img/mockup.webp" alt="Laptop Mockup" class="w-full md:w-[500px] drop-shadow-2xl">
                 </div>
             </div>
 

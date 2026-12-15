@@ -1,25 +1,12 @@
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
+# Konfigurasi lokal & Vercel
+.env
+.vercel/
 
-# IDE / Editor
+# OS & editor
+.DS_Store
+Thumbs.db
 .vscode/
 .idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
 
-# Uploaded Files (Abaikan semua foto upload, KECUALI default.png)
+# Foto hasil upload. Foto untuk data contoh di inventrack.sql tetap ikut di repo.
 public/assets/uploads/*
-!public/assets/uploads/default.png
-!public/assets/uploads/.gitkeep
-
-# Composer (jika nanti pakai vendor)
-vendor/

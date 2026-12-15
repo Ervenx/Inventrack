@@ -62,23 +62,13 @@ class Item_model extends Model {
         $is_borrowable = isset($data['is_borrowable']) ? 1 : 0;
         $is_takeable = isset($data['is_takeable']) ? 1 : 0;
         
-        // Kalau user upload gambar baru, kolom image di-update
-        if ($imageName) {
-            $query = "UPDATE " . $this->table . " 
-                      SET category_id = :category_id, name = :name, code = :code, 
-                          description = :description, stock = :stock, stock_min = :stock_min, 
-                          `condition` = :condition, image = :image, 
-                          is_borrowable = :is_borrowable, is_takeable = :is_takeable 
-                      WHERE id = :id";
-        } else {
-            // Kalau nggak upload, kolom image JANGAN di-update (biar pakai gambar lama)
-            $query = "UPDATE " . $this->table . " 
-                      SET category_id = :category_id, name = :name, code = :code, 
-                          description = :description, stock = :stock, stock_min = :stock_min, 
-                          `condition` = :condition, 
-                          is_borrowable = :is_borrowable, is_takeable = :is_takeable 
-                      WHERE id = :id";
-        }
+        // Kalau nggak upload gambar baru ($imageName null), gambar lama tetap dipakai
+        $query = "UPDATE " . $this->table . " 
+                  SET category_id = :category_id, name = :name, code = :code, 
+                      description = :description, stock = :stock, stock_min = :stock_min, 
+                      `condition` = :condition, image = COALESCE(:image, image), 
+                      is_borrowable = :is_borrowable, is_takeable = :is_takeable 
+                  WHERE id = :id";
         
         $stmt = $this->db->prepare($query);
         
@@ -96,11 +86,7 @@ class Item_model extends Model {
         $stmt->bindParam(':is_borrowable', $is_borrowable);
         $stmt->bindParam(':is_takeable', $is_takeable);
         $stmt->bindParam(':id', $data['id']);
-        
-        // Bind gambar jika ada
-        if ($imageName) {
-            $stmt->bindParam(':image', $imageName);
-        }
+        $stmt->bindParam(':image', $imageName);
         
         $stmt->execute();
         return $stmt->rowCount();

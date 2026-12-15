@@ -1,71 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $data['judul']; ?></title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#52d0fc',
-                        dark: '#1b1c2f',
-                        blueLt: '#c8eef8',
-                        blueMd: '#10a6f4',
-                        steel: '#5a778e',
-                        pink: '#f791b9',
-                        hotpink: '#fc4696'
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Sora', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+<?php $this->view('layouts/head', $data); ?>
 </head>
 
 <body class="bg-[#f8fdff] font-sans text-dark h-screen flex overflow-hidden m-0 p-0">
 
     <aside class="w-64 bg-white border-r border-blueLt/50 h-full p-6 flex flex-col hidden md:flex shrink-0 shadow-sm">
-        <div class="mb-10">
-            <span class="font-heading font-extrabold text-xl tracking-tight text-dark">
-                InvenTrack <br> <span class="text-primary">Pro</span>
-            </span>
-        </div>
-        
-        <nav class="flex flex-col gap-2">
-            <a href="<?= BASEURL; ?>/admin" class="px-4 py-3 rounded-xl text-dark hover:bg-blueLt/30 transition flex items-center gap-3 font-semibold text-sm">
-                <i class="fa-solid fa-house"></i>Dashboard
-            </a>
-            <a href="<?= BASEURL; ?>/admin/category" class="px-4 py-3 rounded-xl text-dark hover:bg-blueLt/30 transition flex items-center gap-3 font-semibold text-sm">
-                <i class="fa-solid fa-box-archive"></i>Kategori
-            </a>
-            <a href="<?= BASEURL; ?>/admin/items" class="px-4 py-3 rounded-xl bg-primary text-white font-bold flex items-center gap-3 text-sm shadow-md shadow-primary/20">
-                <i class="fa-solid fa-cart-shopping"></i>Inventaris
-            </a>
-            <a href="<?= BASEURL; ?>/admin/requests" class="px-4 py-3 rounded-xl text-dark hover:bg-blueLt/30 transition flex items-center gap-3 font-semibold text-sm">
-                <i class="fa-solid fa-clipboard"></i>Permintaan
-            </a>
-            <a href="<?= BASEURL; ?>/admin/reports" class="px-4 py-3 rounded-xl text-dark hover:bg-blueLt/30 transition flex items-center gap-3 font-semibold text-sm">
-                <i class="fa-solid fa-chart-simple"></i>Laporan
-            </a>
-            <a href="<?= BASEURL; ?>/admin/users" class="px-4 py-3 rounded-xl text-dark hover:bg-blueLt/30 transition flex items-center gap-3 font-semibold text-sm">
-                <i class="fa-solid fa-users"></i>Pengguna
-            </a>
-        </nav>
-        
-        <div class="mt-auto pt-6">
-            <p class="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Akun Admin</p>
-            <p class="font-bold text-dark text-sm mb-4"><?= $_SESSION['name'] ?? 'Administrator'; ?></p>
-            <a href="<?= BASEURL; ?>/auth/logout" class="text-[#fc4696] font-bold text-sm hover:text-[#fc0b70] transition">Keluar Sistem</a>
-        </div>
+        <?php $this->view('layouts/sidebar', ['active' => '/admin/items']); ?>
     </aside>
 
     <main class="flex-1 h-full p-8 overflow-y-auto">
@@ -102,7 +41,7 @@
                             <?php foreach ($data['items'] as $item) : ?>
                             <tr class="border-b border-gray-50 hover:bg-[#f8fdff] transition">
                                 <td class="p-4 text-center">
-                                    <img src="<?= BASEURL; ?>/public/assets/uploads/<?= $item['image']; ?>" alt="<?= $item['name']; ?>" class="w-12 h-12 object-cover rounded-lg border border-blueLt mx-auto shadow-sm" onerror="this.src='https://via.placeholder.com/150?text=No+Image'">
+                                    <img src="<?= item_image($item['image']); ?>" alt="<?= $item['name']; ?>" class="w-12 h-12 object-cover rounded-lg border border-blueLt mx-auto shadow-sm" onerror="this.onerror=null; this.src='<?= item_image(null); ?>'">
                                 </td>
                                 
                                 <td class="p-4">
@@ -129,20 +68,9 @@
                                 </td>
                                 
                                 <td class="p-4 text-center">
-                                    <button onclick="openRestockModal(<?= $item['id']; ?>, '<?= htmlspecialchars($item['name'], ENT_QUOTES); ?>', <?= $item['stock']; ?>)" class="text-[#10a6f4] hover:text-primary mx-1 font-bold text-xs uppercase tracking-wide">+ Stok</button>
+                                    <button onclick="openRestockModal(<?= js_args($item['id'], $item['name'], $item['stock']); ?>)" class="text-[#10a6f4] hover:text-primary mx-1 font-bold text-xs uppercase tracking-wide">+ Stok</button>
                                     
-                                    <button onclick="openEditModal(
-                                        <?= $item['id']; ?>, 
-                                        '<?= htmlspecialchars($item['name'], ENT_QUOTES); ?>', 
-                                        '<?= $item['code']; ?>', 
-                                        <?= $item['category_id'] ?? 0; ?>, 
-                                        '<?= $item['condition']; ?>', 
-                                        <?= $item['stock']; ?>, 
-                                        <?= $item['stock_min']; ?>, 
-                                        '<?= htmlspecialchars($item['description'] ?? '', ENT_QUOTES); ?>', 
-                                        <?= $item['is_borrowable'] ? 1 : 0; ?>, 
-                                        <?= $item['is_takeable'] ? 1 : 0; ?>
-                                    )" class="text-primary hover:text-blueMd mx-1 font-bold text-xs uppercase tracking-wide">Edit</button>
+                                    <button onclick="openEditModal(<?= js_args($item); ?>)" class="text-primary hover:text-blueMd mx-1 font-bold text-xs uppercase tracking-wide">Edit</button>
                                     
                                     <a href="<?= BASEURL; ?>/admin/deleteItem/<?= $item['id']; ?>" onclick="return confirm('Yakin ingin menghapus barang ini beserta fotonya?')" class="text-[#fc4696] hover:text-[#fc0b70] mx-1 font-bold text-xs uppercase tracking-wide">Hapus</a>
                                 </td>
@@ -263,4 +191,95 @@
 
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wide text-primary mb-1">Stok Saat Ini</label>
-                        <input type="number" name="stock" id="edit_stock" min="0" required class="w-full p-2.5 bg-[#f8fdff] border border-blueLt rounded-[10px] outline-none focus:border-primary text-sm font-medium
+                        <input type="number" name="stock" id="edit_stock" min="0" required class="w-full p-2.5 bg-[#f8fdff] border border-blueLt rounded-[10px] outline-none focus:border-primary text-sm font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wide text-primary mb-1">Minimal Stok (Alert)</label>
+                        <input type="number" name="stock_min" id="edit_stock_min" min="0" required class="w-full p-2.5 bg-[#f8fdff] border border-blueLt rounded-[10px] outline-none focus:border-primary text-sm font-medium">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wide text-primary mb-1">Ganti Foto (Opsional)</label>
+                    <input type="file" name="image" accept="image/png, image/jpeg, image/jpg" class="w-full p-2 bg-[#f8fdff] border border-blueLt rounded-[10px] text-sm text-steel file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-primary/20 file:text-blueMd hover:file:bg-primary/30">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wide text-primary mb-1">Deskripsi & Spesifikasi</label>
+                    <textarea name="description" id="edit_description" rows="2" class="w-full p-2.5 bg-[#f8fdff] border border-blueLt rounded-[10px] outline-none focus:border-primary text-sm"></textarea>
+                </div>
+
+                <div class="bg-blueLt/20 p-3 rounded-[10px] border border-blueLt flex gap-6">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="is_borrowable" id="edit_is_borrowable" value="1" class="w-4 h-4 text-primary focus:ring-primary border-blueLt rounded">
+                        <span class="text-sm font-bold text-dark">Bisa Dipinjam</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="is_takeable" id="edit_is_takeable" value="1" class="w-4 h-4 text-[#fc4696] focus:ring-[#fc4696] border-blueLt rounded">
+                        <span class="text-sm font-bold text-dark">Bisa Diambil Permanen</span>
+                    </label>
+                </div>
+
+                <div class="pt-4 flex justify-end gap-2 border-t border-blueLt/50">
+                    <button type="button" onclick="document.getElementById('modalEdit').classList.add('hidden')" class="px-4 py-2 text-sm font-bold text-steel hover:text-dark transition">Batal</button>
+                    <button type="submit" class="px-5 py-2 bg-primary hover:bg-blueMd text-white rounded-[10px] font-bold text-sm shadow-lg shadow-primary/20">Update Barang</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modalRestock" class="fixed inset-0 bg-dark/40 backdrop-blur-sm hidden flex justify-center items-center z-50 p-4">
+        <div class="bg-white w-full max-w-md rounded-[20px] p-6 shadow-2xl relative">
+            <h2 class="text-xl font-heading font-bold text-dark mb-4">Tambah Stok Barang</h2>
+            <button onclick="document.getElementById('modalRestock').classList.add('hidden')" class="absolute top-6 right-6 text-steel hover:text-[#fc4696]">✖</button>
+            
+            <form action="<?= BASEURL; ?>/admin/storeRestock" method="POST" class="space-y-4">
+                <input type="hidden" name="item_id" id="restock_item_id">
+                
+                <div class="bg-blueLt/20 p-4 rounded-[10px] border border-blueLt/50">
+                    <p id="restock_item_name" class="font-bold text-dark text-lg"></p>
+                    <p class="text-xs text-steel">Stok saat ini: <span id="restock_current_stock" class="font-bold"></span></p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wide text-primary mb-1">Jumlah Ditambahkan</label>
+                    <input type="number" name="qty_added" id="restock_qty" min="1" required class="w-full p-2.5 bg-[#f8fdff] border border-blueLt rounded-[10px] outline-none focus:border-primary text-sm font-medium">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wide text-primary mb-1">Catatan</label>
+                    <textarea name="notes" rows="2" placeholder="Contoh: Pembelian dari supplier" class="w-full p-2.5 bg-[#f8fdff] border border-blueLt rounded-[10px] outline-none focus:border-primary text-sm"></textarea>
+                </div>
+
+                <div class="pt-4 flex justify-end gap-2 border-t border-blueLt/50">
+                    <button type="button" onclick="document.getElementById('modalRestock').classList.add('hidden')" class="px-4 py-2 text-sm font-bold text-steel hover:text-dark transition">Batal</button>
+                    <button type="submit" class="px-5 py-2 bg-primary hover:bg-blueMd text-white rounded-[10px] font-bold text-sm shadow-lg shadow-primary/20">Tambah Stok</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openEditModal(item) {
+            document.getElementById('edit_id').value = item.id;
+            document.getElementById('edit_name').value = item.name;
+            document.getElementById('edit_code').value = item.code;
+            document.getElementById('edit_category').value = item.category_id;
+            document.getElementById('edit_condition').value = item.condition;
+            document.getElementById('edit_stock').value = item.stock;
+            document.getElementById('edit_stock_min').value = item.stock_min;
+            document.getElementById('edit_description').value = item.description;
+            document.getElementById('edit_is_borrowable').checked = item.is_borrowable == 1;
+            document.getElementById('edit_is_takeable').checked = item.is_takeable == 1;
+            document.getElementById('modalEdit').classList.remove('hidden');
+        }
+
+        function openRestockModal(id, name, stock) {
+            document.getElementById('restock_item_id').value = id;
+            document.getElementById('restock_item_name').innerText = name;
+            document.getElementById('restock_current_stock').innerText = stock;
+            document.getElementById('restock_qty').value = 1;
+            document.getElementById('modalRestock').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

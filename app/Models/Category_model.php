@@ -1,5 +1,4 @@
 <?php
-// Gak perlu require_once, langsung extends ke Model bawaan sistem lu!
 class Category_model extends Model {
     
     private $table = 'categories';
@@ -10,14 +9,6 @@ class Category_model extends Model {
         $stmt->execute();
         // Pakai fetchAll karena datanya banyak (array multi-dimensi)
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
-    public function getCategoryById($id) {
-        $query = "SELECT * FROM " . $this->table . " WHERE id = :id";
-        $stmt = $this->db->prepare($query);
-        $stmt->bindParam(':id', $id);
-        $stmt->execute();
-        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     public function addCategory($data) {
