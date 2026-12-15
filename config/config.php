@@ -14,11 +14,10 @@ function env($key, $default = '') {
 
 define('BASEURL', env('BASEURL', env('VERCEL') ? 'https://' . $_SERVER['HTTP_HOST'] : 'http://localhost/inventrack'));
 
+// mysql = Laragon/XAMPP, pgsql = Supabase (session dan foto upload ikut disimpan di database)
+define('DB_DRIVER', env('DB_DRIVER', 'mysql'));
 define('DB_HOST', env('DB_HOST', 'localhost'));
 define('DB_PORT', env('DB_PORT', '3306'));
 define('DB_USER', env('DB_USER', 'root'));
 define('DB_PASS', env('DB_PASS'));
 define('DB_NAME', env('DB_NAME', 'inventrack'));
-
-// Sertifikat CA untuk database cloud yang mewajibkan TLS. Kosong = tanpa TLS (MySQL lokal).
-define('DB_SSL_CA', env('DB_SSL_CA', env('VERCEL') ? '/etc/pki/tls/certs/ca-bundle.crt' : ''));

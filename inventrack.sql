@@ -1,5 +1,5 @@
--- InvenTrack Pro: struktur tabel + data contoh (MySQL / MariaDB / TiDB)
--- Import ke database kosong bernama `inventrack`.
+-- InvenTrack Pro: struktur tabel + data contoh untuk MySQL / MariaDB (Laragon, XAMPP)
+-- Import ke database kosong bernama `inventrack`. Untuk Supabase pakai inventrack.supabase.sql.
 
 SET NAMES utf8mb4;
 SET time_zone = '+00:00';
@@ -138,19 +138,3 @@ INSERT INTO `notifications` (`id`, `user_id`, `title`, `message`, `type`, `is_re
 (2, 4, 'Permintaan Disetujui 🎉', 'Permintaan Pengambilan barang [Pensil] telah disetujui oleh Admin.', 'success', 1, '2026-05-25 10:49:48'),
 (3, 1, 'Request Baru Masuk ⏳', 'Sistem menerima request baru dari Staff Gudang. Harap cek halaman Permintaan untuk ditindaklanjuti.', 'warning', 1, '2026-05-25 10:52:26'),
 (4, 4, 'Permintaan Ditolak ❌', 'Permintaan barang [Laptop Thinkpad T490] ditolak oleh Admin. Catatan: ogah', 'danger', 1, '2026-05-25 10:53:10');
-
--- Dipakai saat hosting tanpa disk permanen (Vercel): session login dan foto barang yang di-upload
-
-CREATE TABLE `sessions` (
-  `id` varchar(128) NOT NULL,
-  `data` text NOT NULL,
-  `expires_at` int(11) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
-CREATE TABLE `item_images` (
-  `name` varchar(100) NOT NULL,
-  `mime` varchar(50) NOT NULL,
-  `data` mediumblob NOT NULL,
-  PRIMARY KEY (`name`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

@@ -2,6 +2,8 @@
 class Item_model extends Model {
     
     private $table = 'items';
+    // Di MySQL `condition` adalah kata khusus sehingga harus dikutip, di PostgreSQL tidak
+    private $condition = DB_DRIVER === 'mysql' ? '`condition`' : 'condition';
 
     public function getAllItems() {
         // Kita JOIN dengan tabel categories biar nama kategorinya ketarik, bukan cuma angka ID-nya doang
@@ -17,7 +19,7 @@ class Item_model extends Model {
 
     public function addItem($data, $imageName) {
         $query = "INSERT INTO " . $this->table . " 
-                  (category_id, name, code, description, stock, stock_min, `condition`, image, is_borrowable, is_takeable) 
+                  (category_id, name, code, description, stock, stock_min, " . $this->condition . ", image, is_borrowable, is_takeable) 
                   VALUES 
                   (:category_id, :name, :code, :description, :stock, :stock_min, :condition, :image, :is_borrowable, :is_takeable)";
         
@@ -66,7 +68,7 @@ class Item_model extends Model {
         $query = "UPDATE " . $this->table . " 
                   SET category_id = :category_id, name = :name, code = :code, 
                       description = :description, stock = :stock, stock_min = :stock_min, 
-                      `condition` = :condition, image = COALESCE(:image, image), 
+                      " . $this->condition . " = :condition, image = COALESCE(:image, image), 
                       is_borrowable = :is_borrowable, is_takeable = :is_takeable 
                   WHERE id = :id";
         
@@ -109,7 +111,7 @@ class Item_model extends Model {
         
         // Filter Keyword
         if ($keyword) {
-            $query .= " AND (items.name LIKE :keyword OR items.code LIKE :keyword)";
+            $query .= " AND (LOWER(items.name) LIKE LOWER(:keyword) OR LOWER(items.code) LIKE LOWER(:keyword))";
         }
         
         // Filter Kategori

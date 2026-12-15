@@ -1,6 +1,6 @@
 <?php
-// Foto barang. Disimpan sebagai file di folder uploads, atau di tabel `item_images`
-// kalau foldernya tidak bisa ditulis (Vercel).
+// Foto barang. Dengan MySQL lokal disimpan sebagai file di folder uploads,
+// dengan Supabase disimpan di tabel `item_images` karena Vercel tidak punya disk permanen.
 class Image_model extends Model {
     private const DIR = ROOT . '/public/assets/uploads/';
     private const TYPES = [IMAGETYPE_JPEG => 'jpg', IMAGETYPE_PNG => 'png', IMAGETYPE_WEBP => 'webp'];
@@ -17,7 +17,7 @@ class Image_model extends Model {
         }
         $name = uniqid() . '-' . time() . '.' . self::TYPES[$info[2]];
 
-        if (is_writable(self::DIR)) {
+        if (DB_DRIVER !== 'pgsql') {
             return move_uploaded_file($file['tmp_name'], self::DIR . $name) ? $name : null;
         }
 
@@ -32,7 +32,11 @@ class Image_model extends Model {
     public function find($name) {
         $stmt = $this->db->prepare("SELECT mime, data FROM item_images WHERE name = :name");
         $stmt->execute([':name' => $name]);
-        return $stmt->fetch();
+        $image = $stmt->fetch();
+        if ($image) {
+            $image['data'] = stream_get_contents($image['data']); // Kolom bytea dibaca sebagai stream
+        }
+        return $image;
     }
 
     public function delete($name) {
@@ -40,12 +44,10 @@ class Image_model extends Model {
             return;
         }
 
-        if (is_writable(self::DIR)) {
-            if (is_file(self::DIR . $name)) {
-                unlink(self::DIR . $name);
-            }
-        } else {
+        if (DB_DRIVER === 'pgsql') {
             $this->db->prepare("DELETE FROM item_images WHERE name = :name")->execute([':name' => $name]);
+        } elseif (is_file(self::DIR . $name)) {
+            unlink(self::DIR . $name);
         }
     }
 }

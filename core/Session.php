@@ -1,10 +1,10 @@
 <?php
-// Di Vercel tidak ada disk permanen, jadi session disimpan di tabel `sessions`.
-// Di lokal tetap memakai session file bawaan PHP.
+// Vercel tidak punya disk permanen, jadi saat memakai Supabase session disimpan di tabel `sessions`.
+// Dengan MySQL lokal tetap memakai session file bawaan PHP.
 class Session extends Model implements SessionHandlerInterface {
 
     public static function start() {
-        if (env('VERCEL')) {
+        if (DB_DRIVER === 'pgsql') {
             session_set_save_handler(new self, true);
         }
         session_set_cookie_params([
@@ -30,7 +30,8 @@ class Session extends Model implements SessionHandlerInterface {
     }
 
     public function write($id, $data): bool {
-        $stmt = $this->db->prepare("REPLACE INTO sessions (id, data, expires_at) VALUES (?, ?, ?)");
+        $stmt = $this->db->prepare("INSERT INTO sessions (id, data, expires_at) VALUES (?, ?, ?)
+                                    ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, expires_at = EXCLUDED.expires_at");
         return $stmt->execute([$id, $data, time() + (int) ini_get('session.gc_maxlifetime')]);
     }
 

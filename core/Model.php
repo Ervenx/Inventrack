@@ -8,16 +8,19 @@ class Model {
     }
 
     private function connect() {
-        $dsn = 'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4';
-
+        $dsn = DB_DRIVER . ':host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME;
         $options = [
             PDO::ATTR_PERSISTENT => true,
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::MYSQL_ATTR_INIT_COMMAND => "SET time_zone = '+07:00'" // WIB
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
         ];
-        if (DB_SSL_CA) {
-            $options[PDO::MYSQL_ATTR_SSL_CA] = DB_SSL_CA;
+
+        if (DB_DRIVER === 'pgsql') {
+            $dsn .= ';sslmode=' . env('DB_SSLMODE', 'require');
+            $options[PDO::ATTR_EMULATE_PREPARES] = true; // Pooler Supabase tidak mendukung prepared statement
+        } else {
+            $dsn .= ';charset=utf8mb4';
+            $options[PDO::MYSQL_ATTR_INIT_COMMAND] = "SET time_zone = '+07:00'"; // WIB
         }
 
         try {

@@ -1,6 +1,7 @@
 # Konfigurasi lokal & Vercel
 .env*
 !.env.example
+*.local.sql
 .vercel/
 
 # OS & editor

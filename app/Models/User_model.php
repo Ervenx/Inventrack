@@ -4,7 +4,7 @@ class User_model extends Model {
 
     // Dipakai untuk Login
     public function getUserByEmail($email) {
-        $query = "SELECT * FROM " . $this->table . " WHERE email = :email";
+        $query = "SELECT * FROM " . $this->table . " WHERE LOWER(email) = LOWER(:email)";
         $stmt = $this->db->prepare($query);
         $stmt->bindParam(':email', $email);
         $stmt->execute();
@@ -21,7 +21,7 @@ class User_model extends Model {
 
     public function addUser($data) {
         // Cek dulu apakah email sudah dipakai
-        $check = $this->db->prepare("SELECT id FROM " . $this->table . " WHERE email = :email");
+        $check = $this->db->prepare("SELECT id FROM " . $this->table . " WHERE LOWER(email) = LOWER(:email)");
         $check->execute([':email' => $data['email']]);
         if ($check->rowCount() > 0) {
             return 0; // Gagal, email sudah ada

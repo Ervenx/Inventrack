@@ -21,7 +21,7 @@
 ## Teknologi yang Digunakan
 
 - **Backend:** PHP 8+ (Native MVC)
-- **Database:** MySQL / MariaDB (PDO)
+- **Database:** MySQL / MariaDB di lokal, Supabase (PostgreSQL) untuk versi online
 - **Frontend/Styling:** Tailwind CSS (via CDN)
 - **Icons & Fonts:** FontAwesome 6, Plus Jakarta Sans, Sora
 - **Charts:** Chart.js
@@ -36,7 +36,8 @@ app/Views           Tampilan. Bagian yang dipakai bersama ada di app/Views/layou
 config/config.php   Pengaturan URL dan database (dari .env / environment variable)
 core                Router, Controller, Model, Session, dan fungsi bantu
 public              index.php dan aset (gambar, foto upload)
-inventrack.sql      Struktur tabel dan data contoh
+inventrack.sql      Struktur tabel dan data contoh untuk MySQL (lokal)
+inventrack.supabase.sql   Versi yang sama untuk Supabase (online)
 ```
 
 ## Menjalankan di Komputer (Laragon / XAMPP)
@@ -52,13 +53,24 @@ inventrack.sql      Struktur tabel dan data contoh
 
 Kalau nama folder atau user/password MySQL kamu berbeda, salin `.env.example` menjadi `.env` lalu sesuaikan isinya.
 
-## Deploy ke Vercel
+## Deploy ke Vercel + Supabase
 
-Vercel tidak menyediakan MySQL dan tidak punya disk permanen. Karena itu database memakai layanan cloud, sedangkan session login dan foto yang di-upload disimpan di database tersebut.
+Vercel tidak menyediakan database dan tidak punya disk permanen. Karena itu versi online memakai Supabase (PostgreSQL), dan session login serta foto yang di-upload ikut disimpan di sana.
 
-1. Siapkan database MySQL cloud, misalnya [TiDB Cloud](https://tidbcloud.com), lalu import `inventrack.sql`.
-2. Di Vercel, import repository ini dan isi Environment Variables: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`.
-3. Deploy. Pengaturan runtime PHP dan routing sudah ada di `vercel.json`.
-4. Login, lalu ganti password semua akun contoh di menu **Pengguna**.
+1. Buka `inventrack.supabase.sql`, ganti `GANTI_PASSWORD_INI` dengan password acak, lalu jalankan isinya di Supabase > **SQL Editor**. Project Supabase yang sudah ada bisa dipakai, karena semua tabel masuk ke schema `inventrack` yang terpisah.
+2. Di Supabase klik **Connect** > **Transaction pooler** untuk melihat host dan port.
+3. Di Vercel, import repository ini dan isi Environment Variables:
 
-Batas ukuran foto di Vercel adalah sekitar 4 MB per upload.
+   | Nama | Isi |
+   | --- | --- |
+   | `DB_DRIVER` | `pgsql` |
+   | `DB_HOST` | host pooler, misalnya `aws-0-ap-southeast-1.pooler.supabase.com` |
+   | `DB_PORT` | `6543` |
+   | `DB_USER` | `inventrack.<project-ref>` |
+   | `DB_PASS` | password dari langkah 1 |
+   | `DB_NAME` | `postgres` |
+
+4. Deploy. Pengaturan runtime PHP dan routing sudah ada di `vercel.json`.
+5. Login, lalu ganti password semua akun contoh di menu **Pengguna**.
+
+Untuk melihat datanya di Supabase, buka **Table Editor** lalu pilih schema `inventrack`. Batas ukuran foto di Vercel adalah sekitar 4 MB per upload.

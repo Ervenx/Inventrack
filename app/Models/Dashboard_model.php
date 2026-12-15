@@ -24,7 +24,8 @@ class Dashboard_model extends Model {
                   FROM transactions 
                   JOIN items ON transactions.item_id = items.id 
                   JOIN categories ON items.category_id = categories.id 
-                  GROUP BY categories.id";
+                  GROUP BY categories.id
+                  ORDER BY categories.id";
         
         $stmt = $this->db->prepare($query);
         $stmt->execute();
