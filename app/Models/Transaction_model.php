@@ -42,12 +42,15 @@ class Transaction_model extends Model {
     // --- SISI ADMIN ---
 
     // 3. Mengambil semua data request untuk diproses Admin
-    public function getAllTransactions() {
+    public function getAllTransactions($limit = null) {
         $query = "SELECT transactions.*, users.name as user_name, items.name as item_name, items.code as item_code
                   FROM " . $this->table . "
                   JOIN users ON transactions.user_id = users.id
                   JOIN items ON transactions.item_id = items.id
                   ORDER BY transactions.request_date DESC";
+        if ($limit) {
+            $query .= " LIMIT " . (int) $limit;
+        }
         
         $stmt = $this->db->prepare($query);
         $stmt->execute();

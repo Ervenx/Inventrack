@@ -1,70 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $data['judul']; ?></title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#52d0fc',
-                        dark: '#1b1c2f',
-                        blueLt: '#c8eef8',
-                        blueMd: '#10a6f4',
-                        steel: '#5a778e',
-                        pink: '#f791b9',
-                        hotpink: '#fc4696'
-                    },
-                    fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        heading: ['Sora', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
+<?php $this->view('layouts/head', $data); ?>
 </head>
 <body class="bg-[#f8fdff] font-sans text-dark min-h-screen flex m-0 p-0">
 
     <aside class="w-64 bg-white border-r border-blueLt/50 h-screen fixed left-0 top-0 p-6 flex flex-col shadow-sm z-50">
-        <div class="mb-10">
-            <span class="font-heading font-extrabold text-xl tracking-tight text-dark">
-                InvenTrack <br> <span class="text-primary">Pro</span>
-            </span>
-        </div>
-        
-        <nav class="flex flex-col gap-2">
-            <a href="<?= BASEURL; ?>/admin" class="px-4 py-3 rounded-xl text-dark hover:bg-blueLt/30 transition flex items-center gap-3 font-semibold text-sm">
-                <i class="fa-solid fa-house"></i>Dashboard
-            </a>
-            <a href="<?= BASEURL; ?>/admin/category" class="px-4 py-3 rounded-xl text-dark hover:bg-blueLt/30 transition flex items-center gap-3 font-semibold text-sm">
-                <i class="fa-solid fa-box-archive"></i>Kategori
-            </a>
-            <a href="<?= BASEURL; ?>/admin/items" class="px-4 py-3 rounded-xl text-dark hover:bg-blueLt/30 transition flex items-center gap-3 font-semibold text-sm">
-                <i class="fa-solid fa-cart-shopping"></i>Inventaris
-            </a>
-            <a href="<?= BASEURL; ?>/admin/requests" class="px-4 py-3 rounded-xl bg-primary text-white font-bold flex items-center gap-3 text-sm shadow-md shadow-primary/20">
-                <i class="fa-solid fa-clipboard"></i>Permintaan
-            </a>
-            <a href="<?= BASEURL; ?>/admin/reports" class="px-4 py-3 rounded-xl text-dark hover:bg-blueLt/30 transition flex items-center gap-3 font-semibold text-sm">
-                <i class="fa-solid fa-chart-simple"></i>Laporan
-            </a>
-            <a href="<?= BASEURL; ?>/admin/users" class="px-4 py-3 rounded-xl text-dark hover:bg-blueLt/30 transition flex items-center gap-3 font-semibold text-sm">
-                <i class="fa-solid fa-users"></i>Pengguna
-            </a>
-        </nav>
-        
-        <div class="mt-auto pt-6">
-            <p class="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Akun Admin</p>
-            <p class="font-bold text-dark text-sm mb-4"><?= $_SESSION['name'] ?? 'Administrator'; ?></p>
-            <a href="<?= BASEURL; ?>/auth/logout" class="text-[#fc4696] font-bold text-sm hover:text-[#fc0b70] transition">Keluar Sistem</a>
-        </div>
+        <?php $this->view('layouts/sidebar', ['active' => '/admin/requests']); ?>
     </aside>
 
     <main class="flex-1 ml-64 p-8 h-screen overflow-y-auto relative z-10">
@@ -120,7 +59,7 @@
                                 
                                 <td class="p-4 text-center">
                                     <?php if($tx['status'] == 'pending') : ?>
-                                        <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-pink/20 text-hotpink">PENDING</span>
+                                        <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-[#f791b9]/20 text-hotpink">PENDING</span>
                                     <?php elseif($tx['status'] == 'approved') : ?>
                                         <span class="px-2.5 py-1 text-xs font-bold rounded-full bg-primary/20 text-blueMd">APPROVED</span>
                                     <?php elseif($tx['status'] == 'rejected') : ?>

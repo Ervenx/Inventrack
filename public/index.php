@@ -1,13 +1,11 @@
 <?php
-// Mulai session
-session_start();
+define('ROOT', dirname(__DIR__));
 
-// Autoloading sederhana (nanti bisa dikembangkan)
-require_once '../config/config.php';
-require_once '../core/Router.php';
-require_once '../core/Controller.php';
-require_once '../core/Model.php';
-require_once '../config/Database.php';
+require_once ROOT . '/config/config.php';
+require_once ROOT . '/core/helpers.php';
+require_once ROOT . '/core/Router.php';
+require_once ROOT . '/core/Controller.php';
+require_once ROOT . '/core/Model.php';
+require_once ROOT . '/core/Session.php';
 
-// Inisialisasi Router
-$router = new Router();
+new Router();

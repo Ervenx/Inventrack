@@ -6,38 +6,27 @@ class AuthController extends Controller {
     }
 
     public function login() {
-        $email = $_POST['email'];
-        $password = $_POST['password'];
+        $user = $this->model('User_model')->getUserByEmail($_POST['email'] ?? '');
 
-        $user = $this->model('User_model')->getUserByEmail($email);
-
-        if ($user) {
-            // HANYA MENERIMA PASSWORD DENGAN HASH BCRYPT YANG VALID
-            if (password_verify($password, $user['password'])) {
-                
-                $_SESSION['login'] = true;
-                $_SESSION['user_id'] = $user['id']; 
-                $_SESSION['role'] = $user['role'];
-                $_SESSION['name'] = $user['name']; 
-
-                // Redirect berdasarkan role
-                if ($user['role'] == 'admin') {
-                    header('Location: ' . BASEURL . '/admin');
-                } else {
-                    header('Location: ' . BASEURL . '/user');
-                }
-                exit;
-            }
+        // Email tidak ada atau password salah
+        if (!$user || !password_verify($_POST['password'] ?? '', $user['password'])) {
+            $this->redirect('/auth');
         }
 
-        // Jika email tidak ada atau password salah
-        header('Location: ' . BASEURL . '/auth');
-        exit;
+        Session::start();
+        session_regenerate_id(true);
+        $_SESSION['login'] = true;
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['role'] = $user['role'];
+        $_SESSION['name'] = $user['name'];
+
+        // Redirect berdasarkan role
+        $this->redirect($user['role'] == 'admin' ? '/admin' : '/user');
     }
 
     public function logout() {
+        Session::start();
         session_destroy();
-        header('Location: ' . BASEURL . '/auth');
-        exit;
+        $this->redirect('/auth');
     }
 }

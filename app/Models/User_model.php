@@ -2,9 +2,9 @@
 class User_model extends Model {
     private $table = 'users';
 
-    // Fungsi bawaan lu untuk Login
+    // Dipakai untuk Login
     public function getUserByEmail($email) {
-        $query = "SELECT * FROM " . $this->table . " WHERE email = :email";
+        $query = "SELECT * FROM " . $this->table . " WHERE LOWER(email) = LOWER(:email)";
         $stmt = $this->db->prepare($query);
         $stmt->bindParam(':email', $email);
         $stmt->execute();
@@ -19,16 +19,9 @@ class User_model extends Model {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function getUserById($id) {
-        $stmt = $this->db->prepare("SELECT * FROM " . $this->table . " WHERE id = :id");
-        $stmt->bindParam(':id', $id);
-        $stmt->execute();
-        return $stmt->fetch(PDO::FETCH_ASSOC);
-    }
-
     public function addUser($data) {
         // Cek dulu apakah email sudah dipakai
-        $check = $this->db->prepare("SELECT id FROM " . $this->table . " WHERE email = :email");
+        $check = $this->db->prepare("SELECT id FROM " . $this->table . " WHERE LOWER(email) = LOWER(:email)");
         $check->execute([':email' => $data['email']]);
         if ($check->rowCount() > 0) {
             return 0; // Gagal, email sudah ada
@@ -50,29 +43,18 @@ class User_model extends Model {
     }
 
     public function updateUser($data) {
-        // Kalau password diisi, berarti password diganti
-        if (!empty($data['password'])) {
-            $query = "UPDATE " . $this->table . " SET name = :name, email = :email, password = :password, role = :role WHERE id = :id";
-            $stmt = $this->db->prepare($query);
-            $hashedPassword = password_hash($data['password'], PASSWORD_DEFAULT);
-            $stmt->execute([
-                ':name' => htmlspecialchars($data['name']),
-                ':email' => htmlspecialchars($data['email']),
-                ':password' => $hashedPassword,
-                ':role' => $data['role'],
-                ':id' => $data['id']
-            ]);
-        } else {
-            // Kalau password kosong, update data lainnya saja
-            $query = "UPDATE " . $this->table . " SET name = :name, email = :email, role = :role WHERE id = :id";
-            $stmt = $this->db->prepare($query);
-            $stmt->execute([
-                ':name' => htmlspecialchars($data['name']),
-                ':email' => htmlspecialchars($data['email']),
-                ':role' => $data['role'],
-                ':id' => $data['id']
-            ]);
-        }
+        // Kalau password kosong, password lama tetap dipakai
+        $query = "UPDATE " . $this->table . " 
+                  SET name = :name, email = :email, role = :role, password = COALESCE(:password, password) 
+                  WHERE id = :id";
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([
+            ':name' => htmlspecialchars($data['name']),
+            ':email' => htmlspecialchars($data['email']),
+            ':role' => $data['role'],
+            ':password' => empty($data['password']) ? null : password_hash($data['password'], PASSWORD_DEFAULT),
+            ':id' => $data['id']
+        ]);
         return $stmt->rowCount();
     }
 

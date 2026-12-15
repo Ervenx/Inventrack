@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["arn1"],
+  "functions": {
+    "api/index.php": { "runtime": "vercel-php@0.8.0" }
+  },
+  "routes": [
+    {
+      "src": "/public/assets/(.*)",
+      "headers": { "Cache-Control": "public, max-age=604800" },
+      "dest": "/assets/$1"
+    },
+    { "src": "/(.*)", "dest": "/api/index.php" }
+  ]
+}
